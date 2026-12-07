@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bl46bmucdkkof" path="res://asset/images/player/Player.png" id="1_8t3hx"]
 [ext_resource type="Script" uid="uid://dhxtd5rhna4mx" path="res://script/timmeh.gd" id="1_agpg0"]
+[ext_resource type="AudioStream" uid="uid://ba8dfh0hry834" path="res://Audio/whoosh-wind.mp3" id="3_0vlac"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_agpg0"]
 atlas = ExtResource("1_8t3hx")
@@ -420,11 +421,24 @@ animations = [{
 "speed": 7.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1abw"]
+size = Vector2(11.5, 12.875)
+
 [node name="timmeh" type="CharacterBody2D" unique_id=1601912121]
 script = ExtResource("1_agpg0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1037592739]
 sprite_frames = SubResource("SpriteFrames_unr7u")
-animation = &"attack_up"
+animation = &"attack_right"
 
-[connection signal="animation_finished" from="AnimatedSprite2D" to="AnimatedSprite2D" method="_on_animated_sprite_2d_animation_finished"]
+[node name="Swing Sword" type="AudioStreamPlayer2D" parent="." unique_id=529070504]
+stream = ExtResource("3_0vlac")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1442557066]
+position = Vector2(11, 2)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=798705098]
+shape = SubResource("RectangleShape2D_l1abw")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
