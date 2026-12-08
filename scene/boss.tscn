@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b17kkwyf5o0h1"]
+
+[ext_resource type="Texture2D" uid="uid://vu8mcs1nt6ap" path="res://Main Boss/qUxgDI.png" id="1_0v4cj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1abw"]
+size = Vector2(272.89374, 268.40076)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l1abw"]
+radius = 71.09043
+
+[node name="Node2D" type="Node2D" unique_id=805944095]
+metadata/_edit_group_ = true
+
+[node name="QUxgDi" type="Sprite2D" parent="." unique_id=1982654785]
+scale = Vector2(0.18322141, 0.22583336)
+texture = ExtResource("1_0v4cj")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="QUxgDi" unique_id=850758650]
+position = Vector2(5.4579124, 39.852394)
+shape = SubResource("RectangleShape2D_l1abw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="QUxgDi" unique_id=1553350759]
+position = Vector2(-229.23082, 92.98887)
+shape = SubResource("CircleShape2D_l1abw")
