@@ -1,25 +1,103 @@
 extends CharacterBody2D
 
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var swing_sword: AudioStreamPlayer2D = $"Swing Sword"
+@onready var hitbox: Area2D = $Hitbox
+
 
 const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
 
+var last_direction: Vector2 = Vector2.RIGHT
+var is_attacking: bool = false
+var hitbox_offset: Vector2
 
-func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+func _ready() -> void:
+	
+	hitbox_offset = hitbox.position
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-
+func _physics_process(_delta: float) -> void:
+	
+	if Input.is_action_just_pressed("attack") and not is_attacking:
+		attack()
+		
+	if is_attacking:
+		velocity = Vector2.ZERO  
+		return
+	
+	process_movement()
+	process_animation()
 	move_and_slide()
+
+
+#--------------------------------------------------------
+# movement
+#--------------------------------------------------------
+
+func process_movement() -> void:
+
+	var direction := Input.get_vector("left", "right", "up", "down")
+	
+	if direction != Vector2.ZERO:
+		velocity = direction * SPEED
+		last_direction = direction
+		update_hitbox_offset()
+	else:
+		velocity =Vector2.ZERO
+
+#--------------------------------------------------------
+# animation
+#--------------------------------------------------------
+
+func process_animation() -> void:
+	if is_attacking:
+		return
+	if velocity != Vector2.ZERO:
+		play_animation("run", last_direction)
+	else:
+		play_animation("idle", last_direction)
+
+
+func play_animation(prefix: String, dir: Vector2) -> void:
+	if dir.x != 0:
+		animated_sprite_2d.flip_h = dir.x < 0
+		animated_sprite_2d.play(prefix + "_right")
+	elif dir.y < 0:
+		animated_sprite_2d.play(prefix + "_up")
+	elif dir.y > 0:
+		animated_sprite_2d.play(prefix + "_down")
+
+
+#--------------------------------------------------------
+# attacking
+#--------------------------------------------------------
+
+func attack() -> void:
+	is_attacking = true
+	swing_sword.play()
+	play_animation("attack", last_direction)
+	
+func _on_animated_sprite_2d_animation_finished() -> void:
+	if is_attacking:
+		is_attacking = false
+
+#----------------------------------------------
+#Hitbox
+#-----------------------------------------------
+func update_hitbox_offset() -> void: 
+	var x := hitbox_offset.x 
+	var y := hitbox_offset.y 
+
+
+	match last_direction:
+		Vector2.LEFT:
+			hitbox.position = Vector2(-x,y)
+		Vector2.RIGHT:
+			hitbox.position = Vector2(x,y)
+		Vector2.UP:
+			hitbox.position = Vector2(y,-x)
+		Vector2.DOWN:
+			hitbox.position = Vector2(-y,x)
+
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+pass # Replace with function body.

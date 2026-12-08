@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chqa71qub7uuo"
-path="res://.godot/imported/GRASSSSS.png-034028d64ba5d3c78c2cc29c87a5f6c2.ctex"
+uid="uid://c3em1bm1ll37c"
+path="res://.godot/imported/Maple Tree.png-c8e874d3e38057761b229ea50d761fe6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://GRASSSSS.png"
-dest_files=["res://.godot/imported/GRASSSSS.png-034028d64ba5d3c78c2cc29c87a5f6c2.ctex"]
+source_file="res://asset/images/tileSets/Maple Tree.png"
+dest_files=["res://.godot/imported/Maple Tree.png-c8e874d3e38057761b229ea50d761fe6.ctex"]
 
 [params]
 
