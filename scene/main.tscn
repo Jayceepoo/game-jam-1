@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://gp63m0t0x63p"]
 
 [ext_resource type="PackedScene" uid="uid://cm6mpl8cjmafa" path="res://scene/timmeh.tscn" id="1_itxqv"]
+[ext_resource type="PackedScene" uid="uid://b17kkwyf5o0h1" path="res://scene/boss.tscn" id="2_v0l8b"]
 
 [node name="main" type="Node2D" unique_id=410108083]
+
+[node name="Node2D" parent="." unique_id=805944095 instance=ExtResource("2_v0l8b")]
+position = Vector2(785, 326)
+scale = Vector2(2, 2)
 
 [node name="timmeh" parent="." unique_id=1601912121 instance=ExtResource("1_itxqv")]
 position = Vector2(577, 412)

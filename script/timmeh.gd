@@ -99,5 +99,7 @@ func update_hitbox_offset() -> void:
 			hitbox.position = Vector2(-y,x)
 
 
+
 func _on_hitbox_body_entered(body: Node2D) -> void:
-pass # Replace with function body.
+	if is_attacking:
+		print ("Hit")
