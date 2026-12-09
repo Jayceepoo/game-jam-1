@@ -8,11 +8,7 @@ size = Vector2(272.89374, 268.40076)
 [sub_resource type="CircleShape2D" id="CircleShape2D_l1abw"]
 radius = 71.09043
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_3l750"]
-radius = 73.15298
-
 [node name="Node2D" type="Node2D" unique_id=805944095]
-position = Vector2(0, -1)
 metadata/_edit_group_ = true
 
 [node name="QUxgDi" type="Sprite2D" parent="." unique_id=1982654785]
@@ -27,7 +23,3 @@ shape = SubResource("RectangleShape2D_l1abw")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="QUxgDi" unique_id=1553350759]
 position = Vector2(-229.23082, 92.98887)
 shape = SubResource("CircleShape2D_l1abw")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="QUxgDi" unique_id=1906932919]
-position = Vector2(240.14659, 88.560875)
-shape = SubResource("CircleShape2D_3l750")

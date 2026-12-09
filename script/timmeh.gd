@@ -100,6 +100,7 @@ func update_hitbox_offset() -> void:
 
 
 
+
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if is_attacking:
-		print ("Hit")
+		print ("Attack")

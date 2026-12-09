@@ -424,22 +424,31 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1abw"]
 size = Vector2(11.5, 12.875)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3l750"]
+size = Vector2(11, 17)
+
 [node name="timmeh" type="CharacterBody2D" unique_id=1601912121]
 script = ExtResource("1_agpg0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1037592739]
+visibility_layer = 2
 sprite_frames = SubResource("SpriteFrames_unr7u")
-animation = &"attack_right"
+animation = &"idle_down"
 
 [node name="Swing Sword" type="AudioStreamPlayer2D" parent="." unique_id=529070504]
 stream = ExtResource("3_0vlac")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1442557066]
-position = Vector2(11, 2)
+position = Vector2(12, 2)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=798705098]
 shape = SubResource("RectangleShape2D_l1abw")
+
+[node name="player_Body" type="CollisionShape2D" parent="." unique_id=909956548]
+position = Vector2(-0.5, -1.5)
+shape = SubResource("RectangleShape2D_3l750")
+one_way_collision = true
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
