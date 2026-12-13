@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dncmqytuoi5gk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_unr7u"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"lightning",
+"speed": 12.0
+}]
+
+[node name="boss effects" type="Node2D" unique_id=669157618]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2077755987]
+sprite_frames = SubResource("SpriteFrames_unr7u")
+animation = &"lightning"

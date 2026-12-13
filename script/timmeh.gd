@@ -6,7 +6,10 @@ extends CharacterBody2D
 
 
 const SPEED = 300.0
+const DASH_SPEED := 600.0
+const DASH_DURATION := 0.2
 
+var is_dashing := false
 var last_direction: Vector2 = Vector2.RIGHT
 var is_attacking: bool = false
 var hitbox_offset: Vector2
@@ -34,8 +37,9 @@ func _physics_process(_delta: float) -> void:
 #--------------------------------------------------------
 
 func process_movement() -> void:
-
-	var direction := Input.get_vector("left", "right", "up", "down")
+	if is_dashing:
+		return
+	var direction := Input.get_vector("left", "right", "up", "down",)
 	
 	if direction != Vector2.ZERO:
 		velocity = direction * SPEED
@@ -43,6 +47,9 @@ func process_movement() -> void:
 		update_hitbox_offset()
 	else:
 		velocity =Vector2.ZERO
+		
+	if Input.is_action_just_pressed("Dash"):
+		print ("Dash")
 
 #--------------------------------------------------------
 # animation
@@ -98,3 +105,7 @@ func update_hitbox_offset() -> void:
 			hitbox.position = Vector2(y,-x)
 		Vector2.DOWN:
 			hitbox.position = Vector2(-y,x)
+
+
+func _on_cave_entrance_tree_entered() -> void:
+	pass # Replace with function body.
