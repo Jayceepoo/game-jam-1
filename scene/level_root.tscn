@@ -722,8 +722,11 @@ size = Vector2(47.5, 50)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ev4yq"]
 size = Vector2(45.5, 48.75)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1abw"]
+size = Vector2(47.25, 56.25)
+
 [node name="baseLevelRoot" type="Node2D" unique_id=820452390]
-position = Vector2(-1623, -928)
+position = Vector2(-1671, -958)
 scale = Vector2(4, 4)
 
 [node name="GroundTileSet" type="TileMapLayer" parent="." unique_id=1801886486]
@@ -751,6 +754,10 @@ position = Vector2(541, 540)
 metadata/_edit_group_ = true
 
 [node name="Camera2D" type="Camera2D" parent="timmeh" unique_id=398271662]
+limit_left = -170
+limit_top = -525
+limit_right = 1234
+limit_bottom = 1250
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1387730725]
 position = Vector2(556.5, 337.5)
@@ -871,8 +878,14 @@ shape = SubResource("RectangleShape2D_rxpfj")
 position = Vector2(-52.25, -217.625)
 shape = SubResource("RectangleShape2D_ev4yq")
 
+[node name="Cave entrance" type="CollisionShape2D" parent="StaticBody2D" unique_id=1178499446]
+position = Vector2(-4.875, -217.125)
+shape = SubResource("RectangleShape2D_l1abw")
+
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1735530656]
 light_mask = 0
 visibility_layer = 15
 energy = 0.05
 shadow_enabled = true
+
+[connection signal="child_entered_tree" from="StaticBody2D/Cave entrance" to="timmeh" method="_on_cave_entrance_child_entered_tree"]
