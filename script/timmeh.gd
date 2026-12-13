@@ -98,3 +98,7 @@ func update_hitbox_offset() -> void:
 			hitbox.position = Vector2(y,-x)
 		Vector2.DOWN:
 			hitbox.position = Vector2(-y,x)
+
+
+func _on_cave_entrance_tree_entered() -> void:
+	pass # Replace with function body.
