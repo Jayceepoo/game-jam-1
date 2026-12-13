@@ -722,8 +722,21 @@ size = Vector2(47.5, 50)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ev4yq"]
 size = Vector2(45.5, 48.75)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8dbax"]
+size = Vector2(0.875, 452.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ybl5"]
+size = Vector2(4.625, 449.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mnavy"]
+size = Vector2(352.75, 1)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_3l750"]
+a = Vector2(-169.5, -203.25)
+b = Vector2(191.75, -204.25)
+
 [node name="baseLevelRoot" type="Node2D" unique_id=820452390]
-position = Vector2(-1623, -928)
+position = Vector2(-1671, -958)
 scale = Vector2(4, 4)
 
 [node name="GroundTileSet" type="TileMapLayer" parent="." unique_id=1801886486]
@@ -751,6 +764,10 @@ position = Vector2(541, 540)
 metadata/_edit_group_ = true
 
 [node name="Camera2D" type="Camera2D" parent="timmeh" unique_id=398271662]
+limit_left = -170
+limit_top = -525
+limit_right = 1234
+limit_bottom = 1250
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1387730725]
 position = Vector2(556.5, 337.5)
@@ -876,3 +893,21 @@ light_mask = 0
 visibility_layer = 15
 energy = 0.05
 shadow_enabled = true
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=895965080]
+position = Vector2(537.75, 309.25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1948893353]
+position = Vector2(189.0625, 20.25)
+shape = SubResource("RectangleShape2D_8dbax")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1265930814]
+position = Vector2(-165.6875, 21.5)
+shape = SubResource("RectangleShape2D_5ybl5")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1952064447]
+position = Vector2(12.875, 246)
+shape = SubResource("RectangleShape2D_mnavy")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1241703645]
+shape = SubResource("SegmentShape2D_3l750")

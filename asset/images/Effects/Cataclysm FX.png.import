@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vu8mcs1nt6ap"
-path="res://.godot/imported/qUxgDI.png-d3cf6f756fd3e5519a419e8e2ca896aa.ctex"
+uid="uid://bw4ah04lur53e"
+path="res://.godot/imported/Cataclysm FX.png-31b9dadba3ba33eeba00bab56b8b2a13.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Main Boss/qUxgDI.png"
-dest_files=["res://.godot/imported/qUxgDI.png-d3cf6f756fd3e5519a419e8e2ca896aa.ctex"]
+source_file="res://asset/images/Effects/Cataclysm FX.png"
+dest_files=["res://.godot/imported/Cataclysm FX.png-31b9dadba3ba33eeba00bab56b8b2a13.ctex"]
 
 [params]
 
