@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://brmicth6vp56m"]
+
+[ext_resource type="Script" uid="uid://dr4usi2d2hvhs" path="res://script/HUD/hud.gd" id="1_wnnca"]
+[ext_resource type="Script" uid="uid://y7l0litqwirf" path="res://script/HUD/Playerhearts.gd" id="2_ifs3s"]
+[ext_resource type="Script" uid="uid://rpk4kg6m8tih" path="res://script/HUD/Bosshealth.gd" id="3_p0rjf"]
+[ext_resource type="Texture2D" uid="uid://vte80exbk04u" path="res://asset/images/output_tileset.png" id="3_vp1t3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nf56c"]
+atlas = ExtResource("3_vp1t3")
+region = Rect2(526, 205, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fccad"]
+atlas = ExtResource("3_vp1t3")
+region = Rect2(546, 205, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46wvb"]
+atlas = ExtResource("3_vp1t3")
+region = Rect2(566, 205, 9, 9)
+
+[node name="Hud" type="CanvasLayer" unique_id=162161649 node_paths=PackedStringArray("hearts", "boss_bar")]
+script = ExtResource("1_wnnca")
+hearts = NodePath("Control/Hearts")
+boss_bar = NodePath("Control/BossBar")
+
+[node name="Control" type="Control" parent="." unique_id=434542805]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Hearts" type="HBoxContainer" parent="Control" unique_id=1793829424]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 56.0
+offset_bottom = 56.0
+script = ExtResource("2_ifs3s")
+full_heart = SubResource("AtlasTexture_nf56c")
+half_heart = SubResource("AtlasTexture_fccad")
+empty_heart = SubResource("AtlasTexture_46wvb")
+
+[node name="BossBar" type="ProgressBar" parent="Control" unique_id=1580949826]
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -27.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("3_p0rjf")

@@ -3,6 +3,12 @@ extends CharacterBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var swing_sword: AudioStreamPlayer2D = $"Swing Sword"
 @onready var hitbox: Area2D = $Hitbox
+@onready var health: HealthComponent = $Health
+
+const SWORD_DAMAGE := 10
+const INVINCIBLE_TIME := 0.8
+
+var is_invincible := false
 
 
 const SPEED = 300.0
@@ -20,8 +26,8 @@ var is_attacking: bool = false
 var hitbox_offset: Vector2
 
 func _ready() -> void:
-	
 	hitbox_offset = hitbox.position
+	health.died.connect(_on_died)
 
 func _physics_process(_delta: float) -> void:
 	
@@ -111,6 +117,14 @@ func attack() -> void:
 	is_attacking = true
 	swing_sword.play()
 	play_animation("attack", last_direction)
+	_deal_sword_damage()
+
+
+func _deal_sword_damage() -> void:
+	for body in hitbox.get_overlapping_bodies():
+		var target := body.get_node_or_null("HealthComponent") as HealthComponent
+		if target:
+			target.take_damage(SWORD_DAMAGE)
 	
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if is_attacking:
@@ -137,3 +151,32 @@ func update_hitbox_offset() -> void:
 
 func _on_cave_entrance_tree_entered() -> void:
 	pass # Replace with function body.
+	
+#--------------------------------------------------------
+# health
+#--------------------------------------------------------
+
+# Bosses and hazards call this on the player.
+func take_damage(amount: int) -> void:
+	if is_invincible:
+		return
+	health.take_damage(amount)
+	if health.current_health > 0:
+		_start_invincibility()
+
+
+func _start_invincibility() -> void:
+	is_invincible = true
+	# flicker so the player can see they're protected
+	var tween := create_tween().set_loops(4)
+	tween.tween_property(animated_sprite_2d, "modulate:a", 0.3, 0.1)
+	tween.tween_property(animated_sprite_2d, "modulate:a", 1.0, 0.1)
+	await get_tree().create_timer(INVINCIBLE_TIME).timeout
+	animated_sprite_2d.modulate.a = 1.0
+	is_invincible = false
+
+
+func _on_died() -> void:
+	set_physics_process(false)
+	# play a death animation, then reload / show game over:
+	# get_tree().reload_current_scene()

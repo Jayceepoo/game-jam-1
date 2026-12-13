@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dhxtd5rhna4mx" path="res://script/timmeh.gd" id="1_agpg0"]
 [ext_resource type="AudioStream" uid="uid://ba8dfh0hry834" path="res://Audio/whoosh-wind.mp3" id="3_0vlac"]
 [ext_resource type="Texture2D" uid="uid://2663wq0drecu" path="res://asset/images/player/Dashing.png" id="3_qb35h"]
+[ext_resource type="Script" uid="uid://bpwyb35yisq8" path="res://script/HUD/Health.gd" id="5_8nx3t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_agpg0"]
 atlas = ExtResource("1_8t3hx")
@@ -550,6 +551,9 @@ shape = SubResource("RectangleShape2D_l1abw")
 position = Vector2(-0.5, -1.5)
 shape = SubResource("RectangleShape2D_3l750")
 one_way_collision = true
+
+[node name="Health" type="Node" parent="." unique_id=1624111851]
+script = ExtResource("5_8nx3t")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
