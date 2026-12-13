@@ -5071,58 +5071,6 @@ radius = 59.91116
 position = Vector2(-5.9604645e-08, 0)
 scale = Vector2(1.3, 1.3)
 sprite_frames = SubResource("SpriteFrames_gwwp8")
-animation = &"stun"
+animation = &"pounce"
 autoplay = "spawn"
-frame_progress = 0.41344467
-
-[node name="pounce" type="CollisionShape2D" parent="Boss boi" unique_id=1808155325]
-visible = false
-position = Vector2(-136.92308, 67.692314)
-shape = SubResource("CircleShape2D_l1abw")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss boi/pounce" unique_id=387924803]
-position = Vector2(256.9231, -4.615386)
-shape = SubResource("CircleShape2D_l1abw")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Boss boi/pounce" unique_id=1454542313]
-position = Vector2(128.46155, 29.999996)
-shape = SubResource("CircleShape2D_3l750")
-
-[node name="stun" type="CollisionShape2D" parent="Boss boi" unique_id=1406948487]
-visible = false
-position = Vector2(-10.769232, 53.076927)
-shape = SubResource("CapsuleShape2D_l1abw")
-
-[node name="stum" type="CollisionShape2D" parent="Boss boi/stun" unique_id=1134874118]
-position = Vector2(-113.84615, -2.3076935)
-shape = SubResource("CapsuleShape2D_l1abw")
-
-[node name="stum" type="CollisionShape2D" parent="Boss boi/stun/stum" unique_id=1223657161]
-position = Vector2(223.07693, -9.536743e-07)
-shape = SubResource("CapsuleShape2D_l1abw")
-
-[node name="Combo" type="CollisionShape2D" parent="Boss boi" unique_id=577073502]
-visible = false
-position = Vector2(-239.23079, 283.84616)
-rotation = 0.61086524
-shape = SubResource("RectangleShape2D_3l750")
-
-[node name="circles" type="CollisionShape2D" parent="Boss boi" unique_id=1068560843]
-position = Vector2(257.69232, 123.846146)
-shape = SubResource("CircleShape2D_i6xow")
-
-[node name="circles" type="CollisionShape2D" parent="Boss boi/circles" unique_id=607874857]
-position = Vector2(-247.69232, 173.84615)
-shape = SubResource("CircleShape2D_i6xow")
-
-[node name="circles" type="CollisionShape2D" parent="Boss boi/circles/circles" unique_id=349064039]
-position = Vector2(219.23073, 2.3076382)
-shape = SubResource("CircleShape2D_i6xow")
-
-[node name="circles" type="CollisionShape2D" parent="Boss boi/circles/circles/circles" unique_id=1135549763]
-position = Vector2(-378.46152, -107.692245)
-shape = SubResource("CircleShape2D_i6xow")
-
-[node name="circles" type="CollisionShape2D" parent="Boss boi/circles/circles/circles/circles" unique_id=1692150601]
-position = Vector2(-185.38461, 116.92309)
-shape = SubResource("CircleShape2D_i6xow")
+frame_progress = 0.53591454
