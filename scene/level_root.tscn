@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://djm8uhuj5dpvj" path="res://asset/images/tileSets/Outdoor Decor/Outdoor_Decor_Free.png" id="6_ocowr"]
 [ext_resource type="Texture2D" uid="uid://d1dn2e03j4i48" path="res://asset/images/tileSets/Outdoor Decor/walls.png" id="8_nhi1h"]
 [ext_resource type="PackedScene" uid="uid://cm6mpl8cjmafa" path="res://scene/timmeh.tscn" id="9_gnx2y"]
+[ext_resource type="Script" uid="uid://br5sqnb671ka8" path="res://scene/area_2d1.gd" id="10_0pb18"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4d4qa"]
 texture = ExtResource("1_j1dap")
@@ -735,6 +736,12 @@ size = Vector2(352.75, 1)
 a = Vector2(-169.5, -203.25)
 b = Vector2(191.75, -204.25)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwo6t"]
+size = Vector2(43.75, 48.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1abw"]
+size = Vector2(46.28125, 50)
+
 [node name="baseLevelRoot" type="Node2D" unique_id=820452390]
 position = Vector2(-1671, -958)
 scale = Vector2(4, 4)
@@ -761,6 +768,7 @@ tile_set = SubResource("TileSet_e75b5")
 
 [node name="timmeh" parent="." unique_id=1601912121 instance=ExtResource("9_gnx2y")]
 position = Vector2(541, 540)
+scale = Vector2(1, 1)
 metadata/_edit_group_ = true
 
 [node name="Camera2D" type="Camera2D" parent="timmeh" unique_id=398271662]
@@ -911,3 +919,18 @@ shape = SubResource("RectangleShape2D_mnavy")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1241703645]
 shape = SubResource("SegmentShape2D_3l750")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D2" unique_id=997317874]
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D2" unique_id=407160470]
+position = Vector2(15.375, -188.75)
+shape = SubResource("RectangleShape2D_vwo6t")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1238820973]
+script = ExtResource("10_0pb18")
+
+[node name="cave entered" type="CollisionShape2D" parent="Area2D" unique_id=2112518238]
+position = Vector2(551.75, 127.75)
+shape = SubResource("RectangleShape2D_l1abw")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
