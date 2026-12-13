@@ -8,8 +8,13 @@ extends CharacterBody2D
 const SPEED = 300.0
 const DASH_SPEED := 600.0
 const DASH_DURATION := 0.2
+const DASH_COOLDOWN := 1.0
+
 
 var is_dashing := false
+var dash_timer: float = 0.0
+var dash_cooldown_timer: float = 0.0
+
 var last_direction: Vector2 = Vector2.RIGHT
 var is_attacking: bool = false
 var hitbox_offset: Vector2
@@ -25,9 +30,11 @@ func _physics_process(_delta: float) -> void:
 		
 	if is_attacking:
 		velocity = Vector2.ZERO  
-		return
-	
-	process_movement()
+		return	
+	if dash_cooldown_timer > 0.0:
+			dash_cooldown_timer -= _delta
+
+	process_movement(_delta)
 	process_animation()
 	move_and_slide()
 
@@ -36,8 +43,11 @@ func _physics_process(_delta: float) -> void:
 # movement
 #--------------------------------------------------------
 
-func process_movement() -> void:
+func process_movement(delta: float) -> void:
 	if is_dashing:
+		dash_timer -= delta
+		if dash_timer <= 0.0:
+			is_dashing = false
 		return
 	var direction := Input.get_vector("left", "right", "up", "down",)
 	
@@ -48,9 +58,22 @@ func process_movement() -> void:
 	else:
 		velocity =Vector2.ZERO
 		
-	if Input.is_action_just_pressed("Dash"):
-		print ("Dash")
+	if Input.is_action_just_pressed("Dash") and dash_cooldown_timer <= 0:
+		dash_cooldown_timer = DASH_COOLDOWN
+		start_dash()
+	
+	
+#----------------------------------------------
+# DASH
+#________________________
 
+func start_dash() -> void:
+	is_dashing = true
+	dash_timer = DASH_DURATION
+	dash_cooldown_timer = DASH_COOLDOWN
+	velocity=last_direction.normalized()* DASH_SPEED
+	await get_tree().create_timer(DASH_DURATION).timeout
+	is_dashing = false
 #--------------------------------------------------------
 # animation
 #--------------------------------------------------------
@@ -58,6 +81,11 @@ func process_movement() -> void:
 func process_animation() -> void:
 	if is_attacking:
 		return
+		
+	if is_dashing:
+		play_animation("dash", last_direction)
+		return
+	
 	if velocity != Vector2.ZERO:
 		play_animation("run", last_direction)
 	else:
